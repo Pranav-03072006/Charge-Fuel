@@ -1,0 +1,53 @@
+{
+  "id": "/",
+  "name": "ChargeFuel — Dynamic EV Services",
+  "short_name": "ChargeFuel",
+  "description": "On-demand EV charging and emergency fuel delivery platform with booking management.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#ff8c00",
+  "categories": ["utilities", "transportation", "lifestyle"],
+  "icons": [
+    {
+      "src": "/static/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Order EV Charging",
+      "short_name": "EV Charge",
+      "url": "/orderevlink",
+      "icons": [{ "src": "/static/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Order Emergency Fuel",
+      "short_name": "Fuel Delivery",
+      "url": "/orderfuellink",
+      "icons": [{ "src": "/static/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Customer Login",
+      "short_name": "Login",
+      "url": "/loginlink",
+      "icons": [{ "src": "/static/pwa/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

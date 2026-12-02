@@ -1,4 +1,7 @@
 import datetime
+from pathlib import Path
+from django.conf import settings
+from django.http import HttpResponse
 from django.shortcuts import render
 from .models import (
     CustomerSignup, OrderEvCharging, ContactTable,
@@ -246,3 +249,42 @@ def companycontactfun(request):
 def companycontactdbcode(request):
     data = list(ContactTable.objects.values_list())
     return render(request, "companycontact.html", {'data': data})
+
+
+# ─── PWA Assets & Offline Fallback ───────────────────────────────────────────
+
+def _read_pwa_asset(filename):
+    asset_path = Path(settings.BASE_DIR) / "development" / "static" / "pwa" / filename
+    return asset_path.read_text(encoding="utf-8")
+
+
+def manifest_view(request):
+    response = HttpResponse(
+        _read_pwa_asset("manifest.webmanifest"),
+        content_type="application/manifest+json; charset=utf-8",
+    )
+    response["Cache-Control"] = "public, max-age=3600"
+    return response
+
+
+def service_worker_view(request):
+    response = HttpResponse(
+        _read_pwa_asset("sw.js"),
+        content_type="application/javascript; charset=utf-8",
+    )
+    response["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    response["Service-Worker-Allowed"] = "/"
+    return response
+
+
+def pwa_install_js_view(request):
+    response = HttpResponse(
+        _read_pwa_asset("pwa-install.js"),
+        content_type="application/javascript; charset=utf-8",
+    )
+    response["Cache-Control"] = "public, max-age=3600"
+    return response
+
+
+def offline_view(request):
+    return render(request, "offline.html")

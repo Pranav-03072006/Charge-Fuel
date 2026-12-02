@@ -64,4 +64,12 @@ urlpatterns = [
     path("companyfeedbackcodedb", views.companyfeedbackdbcode),
     path("companycustomerscodedb", views.companycustomersdbcode),
     path("companycontactcodedb", views.companycontactdbcode),
+
+    # PWA endpoints
+    path("manifest.webmanifest", views.manifest_view, name="pwa-manifest"),
+    path("manifest.json", views.manifest_view, name="pwa-manifest-json"),
+    path("sw.js", views.service_worker_view, name="pwa-sw"),
+    path("pwa-install.js", views.pwa_install_js_view, name="pwa-install-js"),
+    path("offline", views.offline_view, name="pwa-offline"),
+    path("offline.html", views.offline_view, name="pwa-offline-html"),
 ]
